@@ -1,12 +1,15 @@
 # Keeg Store
 
 ## 🚀 Visão Geral
-E-commerce com FronEnd completo desenvolvido com React 19 + Vite, incluindo:
+E-commerce com Front-end completo desenvolvido com React 19 + Vite, incluindo:
 
 - 🛒 Carrinho de compras
 - ⭐ Lista de desejos
 - 🔍 Filtros de produtos
 - 💳 Checkout integrado
+## Demonstração
+
+Acesse a demonstração online: https://keeg-store.vercel.app
 
 ## 🛠️ Tecnologias
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
