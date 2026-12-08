@@ -260,6 +260,7 @@ const FavoriteIconButton = styled.button`
 
 const Home = () => {
   const [products, setProducts] = useState([]);
+  const [error, setError] = useState(null);
   const { addToCart } = useCart();
   const [notificationVisible, setNotificationVisible] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState('');
@@ -267,9 +268,9 @@ const Home = () => {
   const { isInWishlist, toggleWishlist } = useWishlist();
 
   useEffect(() => {
-    fetch("https://fakestoreapi.com/products?limit=6")
+    fetch("https://dummyjson.com/products?limit=6")
       .then(res => res.json())
-      .then(data => setProducts(data));
+    .then((data) => setProducts(data.products || [])).catch(() => setError("Não foi possível carregar os produtos no momento. Tente novamente mais tarde."));
   }, []);
 
   const handleAddToCart = (product) => {
@@ -333,6 +334,8 @@ const Home = () => {
       </Banner>
       <div style={{ flex: 1, width: '100%', padding: '2rem 0' }}>
         <h2 style={{ marginBottom: '2rem' }}>Produtos em Destaque</h2>
+        {error && error}
+
         <CarouselContainer>
           <Slider {...settings}>
             {products.map(product => (
@@ -344,7 +347,7 @@ const Home = () => {
                   >
                     {isInWishlist(product.id) ? <FaStar /> : <FaRegStar />}
                   </FavoriteIconButton>
-                  <ProductImage src={product.image} alt={product.title} />
+                  <ProductImage src={product.thumbnail || product.image} alt={product.title} />
                   <ProductTitle>{product.title}</ProductTitle>
                   <ProductPrice>R$ {product.price.toFixed(2)}</ProductPrice>
                   <ButtonsContainer>
