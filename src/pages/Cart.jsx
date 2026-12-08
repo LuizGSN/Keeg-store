@@ -266,7 +266,7 @@ const Cart = () => {
           <CartList>
             {cart.map((item) => (
               <CartItem key={item.id}>
-                <CartImage src={item.image} alt={item.title} />
+                <CartImage src={item.thumbnail || item.image} alt={item.title} />
                 <ItemTitle to={`/products/${item.id}`}>{item.title}</ItemTitle>
                 <ItemPrice>
                   R$ {(item.price * item.quantity).toFixed(2)}
