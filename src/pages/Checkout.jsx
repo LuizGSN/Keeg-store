@@ -455,7 +455,7 @@ const Checkout = () => {
             {cart.map((item) => (
               <CartItem key={item.id}>
                 <ItemInfo>
-                  <ItemImage src={item.image} alt={item.title} />
+                  <ItemImage src={item.thumbnail || item.image} alt={item.title} />
                   <ItemDetails>
                     <ItemTitle>{item.title}</ItemTitle>
                     <div>
