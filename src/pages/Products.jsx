@@ -208,6 +208,7 @@ const Notification = styled.div`
 
 const Products = () => {
   const [products, setProducts] = useState([]);
+  const [error, setError] = useState(null);
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("");
   const { addToCart } = useCart();
@@ -216,9 +217,9 @@ const Products = () => {
   const [notificationMessage, setNotificationMessage] = useState('');
 
   useEffect(() => {
-    fetch("https://fakestoreapi.com/products")
+    fetch("https://dummyjson.com/products")
       .then(res => res.json())
-      .then(data => setProducts(data));
+    .then((data) => setProducts(data.products || [])).catch(() => setError("Não foi possível carregar os produtos no momento. Tente novamente mais tarde."));
   }, []);
 
   const filteredProducts = products
@@ -242,16 +243,14 @@ const Products = () => {
   return (
     <Container>
       <PageTitle>Todos os Produtos</PageTitle>
+      {error && error}
       
       <Filters>
         <label>
           Filtrar por categoria:
           <select onChange={(e) => setCategory(e.target.value)}>
             <option value="">Todas as categorias</option>
-            <option value="men's clothing">Roupas Masculinas</option>
-            <option value="women's clothing">Roupas Femininas</option>
-            <option value="jewelery">Joias</option>
-            <option value="electronics">Eletrônicos</option>
+            {[...new Set(products.map((p) => p.category))].map((c) => (<option key={c} value={c}>{c}</option>))}
           </select>
         </label>
         
@@ -271,7 +270,7 @@ const Products = () => {
             <FavoriteIconButton onClick={() => toggleWishlist(product)} $isFavorite={isInWishlist(product.id)}>
               {isInWishlist(product.id) ? <FaStar /> : <FaRegStar />}
             </FavoriteIconButton>
-            <ProductImage src={product.image} alt={product.title} />
+            <ProductImage src={product.thumbnail || product.image} alt={product.title} />
             <ProductTitle>{product.title}</ProductTitle>
             <ProductPrice>R$ {product.price.toFixed(2)}</ProductPrice>
             
