@@ -188,7 +188,7 @@ const Wishlist = () => {
         <WishlistGrid>
           {wishlist.map((item) => (
             <WishlistItem key={item.id}>
-              <ProductImage src={item.image} alt={item.title} />
+              <ProductImage src={item.thumbnail || item.image} alt={item.title} />
               <h3>{item.title}</h3>
               <p style={{ fontSize: '1.3rem', fontWeight: 'bold', color: '#4CAF50' }}>
                 R$ {item.price.toFixed(2)}
