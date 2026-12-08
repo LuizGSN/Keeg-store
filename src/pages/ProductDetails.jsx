@@ -169,6 +169,7 @@ const Notification = styled.div`
 const ProductDetails = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
+  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isFavorite, setIsFavorite] = useState(false);
   const [notificationVisible, setNotificationVisible] = useState(false);
@@ -178,7 +179,7 @@ const ProductDetails = () => {
 
   useEffect(() => {
     setLoading(true);
-    fetch(`https://fakestoreapi.com/products/${id}`)
+    fetch(`https://dummyjson.com/products/${id}`)
       .then(res => res.json())
       .then(data => {
         setProduct(data);
@@ -186,7 +187,7 @@ const ProductDetails = () => {
         const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
         setIsFavorite(favorites.some(fav => fav.id === data.id));
       })
-      .catch(() => setLoading(false));
+    .catch(() => { setLoading(false); setError("Não foi possível carregar os produtos no momento. Tente novamente mais tarde."); });
   }, [id]);
 
   const toggleFavorite = () => {
@@ -221,7 +222,7 @@ const ProductDetails = () => {
 
   if (!product) return (
     <Container style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-      <p>Produto não encontrado</p>
+      <p>{error || "Produto não encontrado"}</p>
     </Container>
   );
 
@@ -232,7 +233,7 @@ const ProductDetails = () => {
       </BackButton>
 
       <ProductContainer>
-        <ProductImage src={product.image} alt={product.title} />
+        <ProductImage src={product.thumbnail || product.image} alt={product.title} />
         
         <ProductInfo>
           <ProductTitle>{product.title}</ProductTitle>
