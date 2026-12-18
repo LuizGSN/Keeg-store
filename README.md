@@ -6,6 +6,8 @@ E-commerce front-end completo desenvolvido com React 19 + Vite, consumindo a API
 
 **Demonstração online:** https://keeg-store.vercel.app
 
+![Keeg Store — página inicial](docs/images/keeg-store.png)
+
 ## ✨ Funcionalidades
 
 - 🛒 Carrinho de compras
