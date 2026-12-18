@@ -68,6 +68,10 @@ Keeg-store/
 └── vite.config.js
 ```
 
+## 📝 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
+
 ## 👨‍💻 Autor
 
 Desenvolvido por **LuizGSN** — Suporte Técnico & Desenvolvimento Full Stack.
